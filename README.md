@@ -1,39 +1,6 @@
 # meruki-tracker
 
-[![CI](actions/workflows/ci.yml/badge.svg)](actions/workflows/ci.yml)
-[![Build](actions/workflows/build.yml/badge.svg)](actions/workflows/build.yml)
-
-挖煤姬（meruki.cn）拍卖监视器。命令名 **`meruki-tracker`**（简写 `mt`）。
-
-当前版本 **v1.0.0-SNAPSHOT**。`meruki-tracker --version` / `mt --version` 可查看。
-（包元数据为 PEP 440 合法的 `1.0.0.dev0`；对外统一显示为 `v1.0.0-SNAPSHOT`。推 `v*` tag 会自动构建三平台可执行程序并发布到 Release。）
-
-> **它只展示已确认的时间，绝不假装确定。**
-
----
-
-## 这解决什么问题
-
-旧项目（meruki-auction-monitor）用列表里"2天3小时"这类文本估算结束时间，当成确定值排提醒——然后在错误的时间做事，而你看不出来。
-
-已确认的事实：**详情接口里有精确到秒的结束时间**。
-
-所以本项目的时间模型只有两态：
-
-| 状态 | 含义 | 界面 |
-|---|---|---|
-| **已确认** | 从详情拿到精确到秒的时间 | 显示倒计时 |
-| **待确认** | 还没拉到详情 | 显示"时间待确认"，**不显示倒计时** |
-
----
-
-## 当前状态
-
-**完整可运行**：配置、协议层、采集、详情、状态机、快照、TUI 全部完成。
-
-- 单元测试**全部通过**（含 1 个默认跳过的真实联调用例），ruff check / format 通过
-- **真实账号联调通过**：10 个拍品全部拿到精确到秒的结束时间
-- 进度与已知问题见 [CONTEXT.md](CONTEXT.md)
+meruki 日淘拍卖监视器。命令名 **`meruki-tracker`**（简写 `mt`）。
 
 ---
 
